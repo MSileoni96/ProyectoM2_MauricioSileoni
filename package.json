@@ -1,0 +1,28 @@
+{
+  "name": "proyectom2_mauriciosileoni",
+  "version": "1.0.0",
+  "description": "Api REST MiniBlog",
+  "keywords": ["express","node","postgresql","api"],
+  "homepage": "https://github.com/MSileoni96/ProyectoM2_MauricioSileoni#readme",
+  "bugs": {
+    "url": "https://github.com/MSileoni96/ProyectoM2_MauricioSileoni/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MSileoni96/ProyectoM2_MauricioSileoni.git"
+  },
+  "license": "ISC",
+  "author": "Mauricio Sileoni",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
