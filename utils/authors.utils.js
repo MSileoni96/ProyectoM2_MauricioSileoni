@@ -9,7 +9,12 @@ function validarID(id) {
 
 // Comprueba que no se pasen parámetros vacíos, string vacío o un tipo diferente a string
 function validarNombre(name) {
-  if (!name || typeof name !== "string" || !name.trim()) {
+
+  if(!name) {
+     return { status: 400, error: "Nombre requerido" }
+  }
+
+  if (typeof name !== "string" || !name.trim()) {
     return { status: 400, error: "Nombre no válido" }
   };
 
@@ -29,17 +34,22 @@ function validarNombre(name) {
 }
 
 function validarEmail(email) {
-  if (!email || typeof email !== "string" || !email.trim()) {
+  if(!email){
+    return { status: 400, error: "Email requerido" };
+  }
+
+  if (typeof email !== "string" || !email.trim()) {
     return { status: 400, error: "Email no valido" };
   };
 
   // Limpia email por si se pasa "ANA@example.com".
   const emailLimpio = email.trim().toLowerCase();
 
-  if (nombreLimpio.length > 150) {
+  if (emailLimpio.length > 150) {
     return { status: 400, error: "El email debe tener menos de 150 caracteres" };
   }
 
+  // Valida el formato del email
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailLimpio)) {
     return { status: 400, error: "El email debe tener un formato valido" };
   }
@@ -69,4 +79,15 @@ function validarBio(bio) {
   return bioLimpia;
 }
 
-module.exports = { validarNombre, validarEmail, validarBio, validarID, emailRepetido };
+// Comprueba la conincidencia de autors en el array
+function authorExiste(idValid) {
+  const authorExiste = authors.find(author => author.id === idValid);
+
+  if (!authorExiste) {
+    return { status: 404, error: "Autor no encontrado" };
+  };
+
+  return authorExiste;
+};
+
+module.exports = { validarNombre, validarEmail, validarBio, validarID, emailRepetido, authorExiste };

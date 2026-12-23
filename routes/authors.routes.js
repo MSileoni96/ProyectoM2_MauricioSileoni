@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const { validarNombre, validarEmail, validarBio, validarID, emailRepetido } = require("../utils/authors.utils.js");
+const { validarNombre, validarEmail, validarBio, validarID, emailRepetido, authorExiste } = require("../utils/authors.utils.js");
 
 const authors = require("./ejemplos/ejemplo.authors");
 let nextId = authors.length + 1;
@@ -13,16 +13,17 @@ router.get("/", (req, res) => {
 // Comprueba la id válida y busca coincidencia con autores
 router.get("/:id", (req, res) => {
   const id = Number(req.params.id);
+
   const idValid = validarID(id);
 
   if (idValid.error) {
     return res.status(idValid.status).json({ error: idValid.error });
   };
 
-  const author = authors.find(b => b.id === idValid);
+  const author = authorExiste(idValid)
 
-  if (!author) {
-    return res.status(404).json({ error: "Autor no encontrado" });
+  if (author.error) {
+    return res.status(author.status).json({ error: author.error });
   };
 
   return res.status(200).json(author);
@@ -57,6 +58,7 @@ router.post("/", (req, res) => {
       return res.status(bioValid.status).json({ error: bioValid.error });
     };
   };
+  
   const newAuthor = {
     id: nextId,
     name: nameValid,
@@ -80,10 +82,10 @@ router.put("/:id", (req, res) => {
     return res.status(idValid.status).json({ error: idValid.error });
   };
 
-  const authorIndex = authors.findIndex(b => b.id === idValid);
+  const author = authorExiste(idValid)
 
-  if (!authors[authorIndex]) {
-    return res.status(404).json({ error: "Autor no encontrado" });
+  if (author.error) {
+    return res.status(author.status).json({ error: author.error });
   };
 
   const nameValid = validarNombre(name);
@@ -112,8 +114,10 @@ router.put("/:id", (req, res) => {
     };
   };
 
+  const authorIndex = authors.findIndex(b => b.id === idValid);
+
   authors[authorIndex] = {
-    id,
+    id: idValid,
     name: nameValid,
     email: emailValid,
     bio: bioValid || null
@@ -121,6 +125,8 @@ router.put("/:id", (req, res) => {
 
   return res.status(200).json("Modificado correctamente");
 });
+
+// DELETE
 
 // Obtenemos Id y busca coincidencia en el array. Si se encuentra el autor se elimina mediante splice.
 router.delete("/:id", (req, res) => {
@@ -132,12 +138,13 @@ router.delete("/:id", (req, res) => {
     return res.status(idValid.status).json({ error: idValid.error });
   };
 
-  const authorIndex = authors.findIndex(b => b.id === idValid);
+  const author = authorExiste(idValid)
 
-  if (authorIndex === -1) {
-    return res.status(404).json({ error: "Autor no encontrado" })
+  if (author.error) {
+    return res.status(author.status).json({ error: author.error });
   };
 
+  const authorIndex = authors.findIndex(b => b.id === idValid);
   authors.splice(authorIndex, 1);
 
   res.status(200).json("Autor eliminado correctamente");
