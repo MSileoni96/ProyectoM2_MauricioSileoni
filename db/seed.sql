@@ -13,3 +13,10 @@ INSERT INTO posts (title, content, author_id, published) VALUES
     ('APIs RESTful', 'REST es un estilo arquitectónico...', 1, true),
     ('Manejo de errores en Express', 'El manejo apropiado de errores...', 3, false),
     ('Async/Await explicado', 'Las promesas simplifican el código asíncrono...', 1, false);
+
+INSERT INTO comments (content, post_id, author_id) VALUES
+    ('Muy útil la explicación, especialmente la diferencia entre Node.js y JavaScript.', 1, 3),
+    ('Estaría bueno ver una comparativa de rendimiento entre PostgreSQL y MySQL.', 2, 1),
+    ('Me gustaría ver un ejemplo práctico de cómo organizar las rutas en una API REST.', 3, 2),
+    ('Un buen manejo de errores hace mucha diferencia cuando trabajamos con Express.', 4, 2),
+    ('¿Podrías explicar cómo manejar errores dentro de funciones async?', 5, 3);

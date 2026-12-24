@@ -1,8 +1,8 @@
 const express = require("express");
 const router = express.Router();
-const { validarNombre, validarEmail, validarBio, validarID, emailRepetido, authorExiste } = require("../utils/authors.utils.js");
+const { validarNombre, validarEmail, validarBio, validarID, emailRepetido, validaExistencia } = require("../utils/authors.utils.js");
 
-const authors = require("./ejemplos/ejemplo.authors");
+const authors = require("./ejemplos/ejemplo.authors.js");
 let nextId = authors.length + 1;
 
 // GET
@@ -20,7 +20,7 @@ router.get("/:id", (req, res) => {
     return res.status(idValid.status).json({ error: idValid.error });
   };
 
-  const author = authorExiste(idValid)
+  const author = validaExistencia(idValid, authors, "Autor");
 
   if (author.error) {
     return res.status(author.status).json({ error: author.error });
@@ -82,7 +82,7 @@ router.put("/:id", (req, res) => {
     return res.status(idValid.status).json({ error: idValid.error });
   };
 
-  const author = authorExiste(idValid)
+  const author = validaExistencia(idValid, authors, "Autor")
 
   if (author.error) {
     return res.status(author.status).json({ error: author.error });
@@ -123,7 +123,7 @@ router.put("/:id", (req, res) => {
     bio: bioValid || null
   };
 
-  return res.status(200).json("Modificado correctamente");
+  return res.status(200).json("Autor modificado correctamente");
 });
 
 // DELETE
@@ -138,7 +138,7 @@ router.delete("/:id", (req, res) => {
     return res.status(idValid.status).json({ error: idValid.error });
   };
 
-  const author = authorExiste(idValid)
+  const author = validaExistencia(idValid, authors, "Autor")
 
   if (author.error) {
     return res.status(author.status).json({ error: author.error });

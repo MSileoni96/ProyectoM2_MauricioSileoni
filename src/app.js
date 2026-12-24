@@ -3,6 +3,7 @@ const app = express();
 
 const authorsRouter = require("../routes/authors.routes.js");
 const postsRouter = require("../routes/posts.routes.js");
+const commentsRouter = require("../routes/comments.routes.js");
 
 app.use(express.json());
 
@@ -20,6 +21,7 @@ app.get("/", (req, res) => {
 
 app.use("/authors", authorsRouter);
 app.use("/posts", postsRouter);
+app.use("/comments", commentsRouter);
 
 
 module.exports = app;

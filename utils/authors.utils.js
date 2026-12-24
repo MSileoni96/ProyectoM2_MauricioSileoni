@@ -80,14 +80,14 @@ function validarBio(bio) {
 }
 
 // Comprueba la conincidencia de autors en el array
-function authorExiste(idValid) {
-  const authorExiste = authors.find(author => author.id === idValid);
+function validaExistencia(id, ruta, recurso) {
+  const authorExiste = ruta.find(b => b.id === id);
 
   if (!authorExiste) {
-    return { status: 404, error: "Autor no encontrado" };
+    return { status: 404, error: `${recurso} no encontrado` };
   };
 
   return authorExiste;
 };
 
-module.exports = { validarNombre, validarEmail, validarBio, validarID, emailRepetido, authorExiste };
+module.exports = { validarNombre, validarEmail, validarBio, validarID, emailRepetido, validaExistencia };
