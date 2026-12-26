@@ -1,7 +1,8 @@
 const express = require("express");
 const router = express.Router();
+const { validarID } = require("../middlewares/global.validator.js")
+const { authorValid } = require("../middlewares/authors.validator.js");
 const { getAuthors, getAuthorById, createAuthor, updateAuthor, deleteAuthor } = require('../service/authors.service.js');
-const { authorValid, validarID } = require("../middlewares/authors.validator.js");
 
 
 // GET

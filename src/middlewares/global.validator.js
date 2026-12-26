@@ -1,0 +1,11 @@
+function validarID(req, res, next) {
+  const id = Number(req.params.id);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ error: "Id no válido" });
+  }
+
+  next();
+}
+
+module.exports = { validarID };

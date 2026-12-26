@@ -1,14 +1,3 @@
-
-function validarID(req, res, next) {
-  const id = Number(req.params.id);
-
-  if (!Number.isInteger(id) || id <= 0) {
-    return res.status(400).json({ error: "Id no válido" });
-  }
-
-  next();
-}
-
 // Comprueba que no se pasen parámetros vacíos, string vacío o un tipo diferente a string
 function validarNombre(name) {
 
@@ -66,7 +55,7 @@ function validarBio(bio) {
   if (typeof bio !== "string" || !bio.trim()) {
     return { status: 400, error: "Bio no valida" };
   }
-  const bioLimpia = bio ? bio.trim() : null;
+  const bioLimpia = bio.trim();
 
   return bioLimpia;
 }
@@ -106,4 +95,4 @@ function authorValid(req, res, next) {
 };
 
 
-module.exports = { authorValid, validarID };
+module.exports = { authorValid };
